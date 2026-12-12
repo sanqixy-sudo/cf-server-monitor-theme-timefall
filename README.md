@@ -1,8 +1,8 @@
 # Timefall · 时间雨 | CF-Server-Monitor
 
-![时间雨点阵地图](preview.png)
+![TIMEFALL · 雨天首页](preview.png)
 
-适用于 [CF-Server-Monitor](https://github.com/huilang-me/CF-Server-Monitor) 的独立前端主题。直接使用原 Worker、D1 与探针，无需修改服务或重新部署。
+Timefall 是一款为 [CF-Server-Monitor](https://github.com/huilang-me/CF-Server-Monitor) 打造的《死亡搁浅》风格沉浸式监控主题。直接使用原 Worker、D1 与探针，无需修改服务或重新部署。
 
 ## 安装
 
@@ -42,6 +42,8 @@ https://github.com/sanqixy-sudo/cf-server-monitor-theme-timefall/tree/dist
 站长可在节点详情中点「修改位置」，搜索城市、确认行政区或直接填经纬度，预览后保存。访客无需登录即可在公开站点看见已共享的位置。手动指定优先，可点「恢复自动」。共享位置属于公开主题设置，请勿填写敏感信息。将节点转为隐藏前，建议先清除公开位置。
 
 ## 截图
+
+![全球点阵地图](docs/map.png)
 
 ![服务器总览](docs/servers.png)
 
