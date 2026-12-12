@@ -4,6 +4,11 @@
 
 Timefall 是一款为 [CF-Server-Monitor](https://github.com/huilang-me/CF-Server-Monitor) 打造的《死亡搁浅》风格沉浸式监控主题。直接使用原 Worker、D1 与探针，无需修改服务或重新部署。
 
+## Timefall 的其他探针版本
+
+- [Komari 版](https://github.com/sanqixy-sudo/komari-theme-timefall) 是 Timefall 最早发布的版本。通过「主题管理」上传 ZIP 安装，可查看 30 天可用率和多线路 Ping 历史。
+- [极简探针 Monitor 版](https://github.com/sanqixy-sudo/monitor-theme-timefall) 支持在 Hub 后台从 GitHub 安装，可查看三网延迟与丢包、月度流量和到期时间。[在线预览（Monitor 官方主题库）](https://timefall.monitor-themes.pages.dev/)
+
 ## 安装
 
 在管理后台打开外观设置，把以下地址粘贴到第三方主题 URL，预览并保存。
