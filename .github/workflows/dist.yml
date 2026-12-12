@@ -1,0 +1,46 @@
+name: Build CF Server Monitor theme
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: publish-dist
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run package
+        env:
+          API_BASE: ${{ secrets.API_BASE }}
+          TITLE: ${{ secrets.TITLE }}
+          BACKGROUND_IMAGE: ${{ secrets.BACKGROUND_IMAGE }}
+          CSP_API: ${{ secrets.CSP_API }}
+          CSP_STATIC: ${{ secrets.CSP_STATIC }}
+      - name: Append the build to the dist branch
+        run: |
+          set -eu
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          message="$(git show -s --format=%s HEAD)"
+          dest="$RUNNER_TEMP/timefall-dist"
+          if git ls-remote --exit-code --heads origin dist; then
+            git fetch origin refs/heads/dist:refs/remotes/origin/dist
+            git worktree add -b dist "$dest" origin/dist
+          else
+            git worktree add --orphan -b dist "$dest"
+          fi
+          rsync --archive --delete --exclude=.git dist/ "$dest/"
+          git -C "$dest" add -A
+          git -C "$dest" commit --allow-empty -m "$message"
+          git -C "$dest" push origin HEAD:dist
